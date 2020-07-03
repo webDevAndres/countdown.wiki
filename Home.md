@@ -26,6 +26,11 @@ This page will explain how the code works for this project.
 [`new Date()`]()
 [`getTime()`]()
 [`Math.ceil()`]()
+[`towLowerCase()`]()
+[`toDateString()`]()
+[`substring()`]()
+[`toUpperCase()`]()
+[`concat()`]()
 ***
 
 The Javascript for this web application contains a $ function that is used to the element object.
