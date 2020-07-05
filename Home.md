@@ -22,7 +22,7 @@ This page will explain how the code works for this project.
 [`Js Best Practices`](https://www.w3schools.com/js/js_best_practices.asp)
 [`JS Style guide`](https://www.w3schools.com/js/js_conventions.asp)
 [`return`]()
-[`indexOf`]()
+[`indexOf`](https://www.w3schools.com/jsref/jsref_indexof.asp)
 [`new Date()`]()
 [`getTime()`]()
 [`Math.ceil()`]()
@@ -35,5 +35,10 @@ This page will explain how the code works for this project.
 
 The Javascript for this web application contains a $ function that is used to the element object.
 
-The calculateDays() function is the event handler for the onclick event used to calculate the days til the event. It starts off by getting the values for the event and date and storing them in variables. Then the text node for the <p> element with message as its id is stored in another variable.
-Before any calculations can be done, the data needs to be validated first. So, the next function checks to make sure that event and dt values are not empty by using the length value of the string object. If the length is equal to 0 then a message is displayed to the user using the nodeValue of the msg object. Each if statement has a `return` after the msg, this is so the function ends, otherwise it will keep going and the error message will not work. 
+The calculateDays() function is the event handler for the onclick event used to calculate the days til the event. It starts off by getting the values for the event and date and storing them in variables. Then, the text node for the <p> element with message as its id is stored in another variable.
+Before any calculations can be done, the data needs to be validated first. So, the next function checks to make sure that event and dt values are not empty by using the length value of the string object. If the length is equal to 0 then a message is displayed to the user using the nodeValue of the msg object. Each if statement has a `return` after the msg, this is so the function ends, otherwise the function will keep running and the messages will get overwritten by the last.
+
+The next check will be for the date variable. Here, the indexOf method is used to check for a slash. If the value is not found, the indexOf return -1 and a message is displayed similar to the first check.
+
+Next, the year needs to be checked so that it matches the format of MM/DD/YYYY. To get the last 4 digits of the date, the `substring(start, end) method` is used to extract the characters between the starting value and ending value. In this case the starting value is the length of the dt string minus 4. The result will be started in the year variable.
+
