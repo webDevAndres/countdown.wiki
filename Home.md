@@ -24,13 +24,14 @@ This page will explain how the code works for this project.
 [`return`]()
 [`indexOf`](https://www.w3schools.com/jsref/jsref_indexof.asp)
 [`new Date()`](https://www.w3schools.com/js/js_dates.asp)
-[`getTime()`]()
-[`Math.ceil()`]()
-[`towLowerCase()`]()
-[`toDateString()`]()
+[`getTime() method`](https://www.w3schools.com/jsref/jsref_gettime.asp)
+[`Math.ceil()`](https://www.w3schools.com/jsref/jsref_ceil.asp)
+[`Math.abs()`](https://www.w3schools.com/jsref/jsref_abs.asp)
+[`toLowerCase()`](https://www.w3schools.com/jsref/jsref_tolowercase.asp)
+[`toDateString()`](https://www.w3schools.com/jsref/jsref_todatestring.asp)
 [`substring()`](https://www.w3schools.com/jsref/jsref_substring.asp)
-[`toUpperCase()`]()
-[`concat()`]()
+[`toUpperCase()`](https://www.w3schools.com/jsref/jsref_touppercase.asp)
+[`concat()`](https://www.w3schools.com/jsref/jsref_concat_string.asp)
 ***
 
 The Javascript for this web application contains a $ function that is used to the element object.
@@ -42,5 +43,8 @@ The next check will be for the date variable. Here, the `indexOf method` is used
 
 Next, the year needs to be checked so that it matches the format of MM/DD/YYYY. To get the last 4 digits of the date, the `substring(start, end) method` is used to extract the characters between the starting value and ending value. In this case the starting value is the length of the dt.string - 4 which will result in the last 4 characters being extracted. Then the year variable is checked by the isNaN method to check if it is a number.
 
-The last check will convert the event date into a date object so the calculations can be done.
+The last check will convert the event date into a date object so that the days remaining or days past can be calculated. The first step is to create a `new Date object` with the dt as the parameter and store it in a variable. Next, the milliseconds in a day are calculated and stored in a variable. Next, the `getTime method` of the date object is used to subtract the today value from the event date and divided by the oneDay variable to get the number of days. The getTime method returns the number of milliseconds between midnight January 1, 1970 and the specified time. The result from this calculation is the number of days until the event and stored in the days variable. Finally, the days value is rounded up using the `Math.ceil() function`.
 
+Now that the days have been calculated all that is left to do is display the appropriate messages. If days is equal to 0 then the event day must be today, if days is less than 0 then the date is in the past, if days is greater than 0 then the event is in the future. The concat() method of the string object is used to join strings together to build the messages. In order to display the date in a readable fashion the `toDateString() method` of the date object is applied to the date object that was created earlier. In the if statement that displays the message for the event in the past, the `Math.abs() function` is used to return the absolute value.
+
+At the bottom of the file, the window.onload function is used to assign event handlers.
