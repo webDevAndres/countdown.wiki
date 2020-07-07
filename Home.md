@@ -47,4 +47,4 @@ The last check will convert the event date into a date object so that the days r
 
 Now that the days have been calculated all that is left to do is display the appropriate messages. If days is equal to 0 then the event day must be today, if days is less than 0 then the date is in the past, if days is greater than 0 then the event is in the future. The concat() method of the string object is used to join strings together to build the messages. In order to display the date in a readable fashion the `toDateString() method` of the date object is applied to the date object that was created earlier. In the if statement that displays the message for the event in the past, the `Math.abs() function` is used to return the absolute value.
 
-At the bottom of the file, the window.onload function is used to assign event handlers.
+At the bottom of the file, the window.onload function attaches the event handlers to the events.
